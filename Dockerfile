@@ -17,4 +17,4 @@ USER appuser
 ENV PORT=8000
 EXPOSE 8000
 # Migrate, then serve. $PORT is provided by hosting platforms; defaults to 8000.
-CMD ["sh", "-c", "cd /app/backend && alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT} --proxy-headers --forwarded-allow-ips='*'"]
+CMD ["sh", "-c", "cd /app/backend && python -c \"import os, sys; print('CWD:', os.getcwd()); print('FILES:', os.listdir('/app/backend')); print('SYS.PATH:', sys.path); import app.main; print('IMPORT OK')\""]
