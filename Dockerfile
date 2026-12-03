@@ -5,16 +5,21 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1
 
 WORKDIR /app/backend
+
 COPY backend/requirements.txt ./requirements.txt
+
 RUN pip install --no-cache-dir -r requirements.txt
 
 WORKDIR /app
+
 COPY . .
 
 RUN useradd --create-home --uid 10001 appuser && chown -R appuser:appuser /app
+
 USER appuser
 
 ENV PORT=8000
+
 EXPOSE 8000
-# Migrate, then serve. $PORT is provided by hosting platforms; defaults to 8000.
-CMD ["sh", "-c", "cd /app/backend && find app -maxdepth 3 -type f -print && python -c \"import os; print('APP CONTENTS:', os.listdir('app')); print('MAIN EXISTS:', os.path.isfile('app/main.py'))\""]
+
+CMD ["sh", "-c", "cd /app/backend && alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT} --proxy-headers --forwarded-allow-ips='*'"]
