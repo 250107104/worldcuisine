@@ -17,4 +17,4 @@ USER appuser
 ENV PORT=8000
 EXPOSE 8000
 # Migrate, then serve. $PORT is provided by hosting platforms; defaults to 8000.
-CMD ["sh", "-c", "cd /app/backend && python -c \"import os, sys; print('CWD:', os.getcwd()); print('FILES:', os.listdir('/app/backend')); print('SYS.PATH:', sys.path); import app.main; print('IMPORT OK')\""]
+CMD ["sh", "-c", "cd /app/backend && find app -maxdepth 3 -type f -print && python -c \"import os; print('APP CONTENTS:', os.listdir('app')); print('MAIN EXISTS:', os.path.isfile('app/main.py'))\""]
