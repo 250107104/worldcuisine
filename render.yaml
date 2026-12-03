@@ -1,0 +1,17 @@
+# Render Blueprint: one web service (FastAPI + static frontend) and a managed PostgreSQL database.
+
+services:
+  - type: web
+    name: worldcuisine
+    runtime: docker
+    plan: free
+    healthCheckPath: /ready
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: APP_ENV
+        value: production
+      - key: CORS_ORIGINS
+        value: ""
